@@ -1,0 +1,14 @@
+node_modules
+.next
+.pgdata
+.pg.log
+.env
+.mail-outbox
+test-results
+playwright-report
+*.tsbuildinfo
+next-env.d.ts
+storage
+tests/e2e/.auth
+*.log
+.env*.local

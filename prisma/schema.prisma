@@ -1,0 +1,404 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum Fuel {
+  PETROL
+  DIESEL
+  HYBRID
+  PLUGIN_HYBRID
+  ELECTRIC
+}
+
+enum Transmission {
+  MANUAL
+  AUTOMATIC
+}
+
+enum VehicleStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+enum PricingType {
+  PER_DAY
+  PER_RENTAL
+}
+
+enum DiscountType {
+  PERCENT
+  FIXED
+}
+
+enum MaintenanceStatus {
+  PLANNED
+  IN_PROGRESS
+  DONE
+}
+
+enum MessageStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  passwordHash   String
+  firstName      String
+  lastName       String
+  phone          String?
+  birthDate      DateTime?
+  licenseNumber  String?
+  role           Role      @default(CUSTOMER)
+  locale         String    @default("fr")
+  marketingOptIn Boolean   @default(false)
+  isActive       Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  reservations Reservation[]
+  favorites    Favorite[]
+  reviews      Review[]
+  resetTokens  PasswordResetToken[]
+
+  @@index([role])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VehicleBrand {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  slug     String    @unique
+  vehicles Vehicle[]
+}
+
+model VehicleCategory {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  tagline     String
+  description String
+  position    Int       @default(0)
+  vehicles    Vehicle[]
+}
+
+model Vehicle {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  brandId      String
+  categoryId   String
+  model        String
+  version      String?
+  year         Int
+  dailyPrice   Int // centimes TTC
+  deposit      Int // centimes
+  fuel         Fuel
+  transmission Transmission
+  seats        Int
+  doors        Int
+  luggage      Int // nombre de valises
+  powerHp      Int
+  rangeKm      Int? // autonomie (électrique/hybride)
+  consumption  String? // ex. "5,1 L/100 km"
+  co2          Int?
+  color        String
+  plate        String        @unique
+  mileageKm    Int           @default(0)
+  minAge       Int           @default(21)
+  description  String
+  features     String[]
+  featured     Boolean       @default(false)
+  status       VehicleStatus @default(ACTIVE)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  brand        VehicleBrand        @relation(fields: [brandId], references: [id])
+  category     VehicleCategory     @relation(fields: [categoryId], references: [id])
+  images       VehicleImage[]
+  reservations Reservation[]
+  favorites    Favorite[]
+  reviews      Review[]
+  maintenance  MaintenanceRecord[]
+
+  @@index([categoryId])
+  @@index([brandId])
+  @@index([status, dailyPrice])
+  @@index([fuel])
+}
+
+model VehicleImage {
+  id        String  @id @default(cuid())
+  vehicleId String
+  url       String
+  alt       String
+  position  Int     @default(0)
+  credit    String?
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@index([vehicleId, position])
+}
+
+model Location {
+  id      String  @id @default(cuid())
+  slug    String  @unique
+  name    String
+  city    String
+  address String
+  type    String // GARE | AEROPORT | CENTRE
+  hours   String
+  phone   String
+  active  Boolean @default(true)
+
+  pickups Reservation[] @relation("Pickup")
+  returns Reservation[] @relation("Return")
+}
+
+model Insurance {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  name        String
+  description String
+  dailyPrice  Int
+  deductible  Int // franchise en centimes
+  coverage    String[]
+  recommended Boolean  @default(false)
+  position    Int      @default(0)
+  active      Boolean  @default(true)
+
+  reservations Reservation[]
+}
+
+model Extra {
+  id          String      @id @default(cuid())
+  code        String      @unique
+  name        String
+  description String
+  price       Int
+  pricingType PricingType
+  icon        String
+  maxQuantity Int         @default(1)
+  active      Boolean     @default(true)
+
+  reservationExtras ReservationExtra[]
+}
+
+model Promotion {
+  id          String       @id @default(cuid())
+  code        String       @unique
+  label       String
+  description String
+  type        DiscountType
+  value       Int // pourcentage entier, ou centimes si FIXED
+  minDays     Int          @default(1)
+  startsAt    DateTime
+  endsAt      DateTime
+  maxUses     Int?
+  usedCount   Int          @default(0)
+  active      Boolean      @default(true)
+  highlight   Boolean      @default(false)
+
+  reservations Reservation[]
+}
+
+model Reservation {
+  id               String            @id @default(cuid())
+  reference        String            @unique
+  userId           String
+  vehicleId        String
+  pickupLocationId String
+  returnLocationId String
+  startAt          DateTime
+  endAt            DateTime
+  status           ReservationStatus @default(PENDING)
+  insuranceId      String
+  promotionId      String?
+
+  days           Int
+  baseTotal      Int
+  insuranceTotal Int
+  extrasTotal    Int
+  feesTotal      Int @default(0)
+  discountTotal  Int @default(0)
+  total          Int
+  taxIncluded    Int
+  depositAmount  Int
+
+  driverFirstName String
+  driverLastName  String
+  driverEmail     String
+  driverPhone     String
+  driverBirthDate DateTime
+  driverLicense   String
+  notes           String?
+
+  cancelledAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user           User               @relation(fields: [userId], references: [id])
+  vehicle        Vehicle            @relation(fields: [vehicleId], references: [id])
+  pickupLocation Location           @relation("Pickup", fields: [pickupLocationId], references: [id])
+  returnLocation Location           @relation("Return", fields: [returnLocationId], references: [id])
+  insurance      Insurance          @relation(fields: [insuranceId], references: [id])
+  promotion      Promotion?         @relation(fields: [promotionId], references: [id])
+  extras         ReservationExtra[]
+  payments       Payment[]
+  invoice        Invoice?
+
+  @@index([userId, startAt])
+  @@index([vehicleId, startAt, endAt])
+  @@index([status])
+  @@index([startAt])
+}
+
+model ReservationExtra {
+  id            String      @id @default(cuid())
+  reservationId String
+  extraId       String
+  quantity      Int
+  unitPrice     Int
+  total         Int
+  reservation   Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  extra         Extra       @relation(fields: [extraId], references: [id])
+
+  @@unique([reservationId, extraId])
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  reservationId String
+  amount        Int
+  currency      String        @default("EUR")
+  status        PaymentStatus
+  method        String        @default("card_test")
+  cardBrand     String?
+  last4         String?
+  providerRef   String?
+  failureReason String?
+  createdAt     DateTime      @default(now())
+  reservation   Reservation   @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+
+  @@index([reservationId])
+  @@index([status, createdAt])
+}
+
+model Invoice {
+  id            String      @id @default(cuid())
+  number        String      @unique
+  reservationId String      @unique
+  issuedAt      DateTime    @default(now())
+  total         Int
+  reservation   Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  vehicleId  String
+  userId     String?
+  authorName String
+  rating     Int
+  comment    String
+  isDemo     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  vehicle    Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([vehicleId])
+}
+
+model Testimonial {
+  id       String  @id @default(cuid())
+  name     String
+  city     String
+  rating   Int
+  text     String
+  vehicle  String
+  isDemo   Boolean @default(true)
+  position Int     @default(0)
+}
+
+model Favorite {
+  userId    String
+  vehicleId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicle   Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, vehicleId])
+}
+
+model MaintenanceRecord {
+  id        String            @id @default(cuid())
+  vehicleId String
+  type      String
+  startsAt  DateTime
+  endsAt    DateTime
+  cost      Int               @default(0)
+  notes     String?
+  status    MaintenanceStatus @default(PLANNED)
+  createdAt DateTime          @default(now())
+  vehicle   Vehicle           @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@index([vehicleId, startsAt, endsAt])
+}
+
+model ContactMessage {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  status    MessageStatus @default(NEW)
+  createdAt DateTime      @default(now())
+
+  @@index([status, createdAt])
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model InvoiceCounter {
+  year Int @id
+  last Int @default(0)
+}

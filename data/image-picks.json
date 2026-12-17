@@ -1,0 +1,143 @@
+{
+  "alpine-a110": [
+    2,
+    3
+  ],
+  "audi-a6": [
+    1
+  ],
+  "audi-q5": [
+    3,
+    1
+  ],
+  "audi-r8": [
+    1
+  ],
+  "bmw-serie-5": [
+    1,
+    2
+  ],
+  "bmw-x3": [
+    1,
+    3,
+    2
+  ],
+  "citroen-c3": [
+    1
+  ],
+  "dacia-jogger": [
+    3,
+    1,
+    2
+  ],
+  "dacia-sandero": [
+    2,
+    1,
+    3
+  ],
+  "fiat-500": [
+    1,
+    3
+  ],
+  "mercedes-benz-amg-gt": [
+    1,
+    2,
+    3
+  ],
+  "mercedes-benz-classe-e": [
+    3,
+    1
+  ],
+  "mercedes-benz-classe-s": [
+    1,
+    3
+  ],
+  "mercedes-benz-classe-v": [
+    3,
+    1,
+    2
+  ],
+  "peugeot-208": [
+    1,
+    3,
+    2
+  ],
+  "peugeot-3008": [
+    3,
+    1
+  ],
+  "peugeot-308": [
+    3,
+    1
+  ],
+  "peugeot-5008": [
+    3
+  ],
+  "porsche-911-carrera": [
+    1,
+    3
+  ],
+  "porsche-panamera": [
+    1,
+    2,
+    3
+  ],
+  "porsche-taycan": [
+    2,
+    1
+  ],
+  "renault-5-e-tech": [
+    3,
+    2
+  ],
+  "renault-captur": [
+    1
+  ],
+  "renault-megane": [
+    3,
+    2,
+    1
+  ],
+  "tesla-model-3": [
+    3,
+    2
+  ],
+  "tesla-model-y": [
+    1,
+    2,
+    3
+  ],
+  "volkswagen-golf-8": [
+    2,
+    3,
+    1
+  ],
+  "volkswagen-id-3": [
+    3
+  ],
+  "volkswagen-multivan": [
+    3,
+    2,
+    1
+  ],
+  "volkswagen-tiguan": [
+    3
+  ],
+  "renault-clio-v": [
+    2,
+    3
+  ],
+  "land-rover-range-rover-evoque": [
+    2,
+    3,
+    1
+  ],
+  "bmw-m4": [
+    1,
+    2
+  ],
+  "renault-espace": [
+    3,
+    1
+  ]
+}

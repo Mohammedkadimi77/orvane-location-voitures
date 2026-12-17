@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Illustration suv">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F2EC"/><stop offset="1" stop-color="#E4DDCF"/></linearGradient></defs>
+<rect width="400" height="240" fill="url(#g)"/>
+<ellipse cx="200" cy="186" rx="170" ry="9" fill="#0E1115" opacity=".14"/>
+<g transform="translate(0 20)"><path d="M36 148 L36 112 Q38 98 60 94 L104 90 Q118 56 160 48 L290 48 Q318 52 332 90 L362 96 Q372 100 372 122 L372 148 Z" fill="#161A20"/><path d="M118 88 Q130 60 164 56 L286 56 Q308 60 320 88 Z" fill="#343B47"/><path d="M36 148 L36" fill="none"/>
+<rect x="30" y="140" width="352" height="4" rx="2" fill="#C99D5D" opacity=".9"/>
+<g><circle cx="98" cy="150" r="30" fill="#0E1115"/><circle cx="98" cy="150" r="14" fill="#9AA1AD"/><circle cx="98" cy="150" r="5" fill="#161A20"/>
+<circle cx="308" cy="150" r="30" fill="#0E1115"/><circle cx="308" cy="150" r="14" fill="#9AA1AD"/><circle cx="308" cy="150" r="5" fill="#161A20"/></g></g></svg>

@@ -1,0 +1,787 @@
+{
+  "fiat-500": [
+    {
+      "file": "/vehicles/fiat-500/1.jpg",
+      "title": "File:Fiat 500 Hybrid Dolcevita Edition (2020) (53986750753).jpg",
+      "author": "Charles from Port Chester, New York",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fiat_500_Hybrid_Dolcevita_Edition_(2020)_(53986750753).jpg"
+    },
+    {
+      "file": "/vehicles/fiat-500/2.jpg",
+      "title": "File:Fiat 500 1.0 6V Mild-Hybrid (2021) (52172142252).jpg",
+      "author": "Charles from Port Chester, New York",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fiat_500_1.0_6V_Mild-Hybrid_(2021)_(52172142252).jpg"
+    },
+    {
+      "file": "/vehicles/fiat-500/3.jpg",
+      "title": "File:Fiat 500 1.0 6V Mild-Hybrid (2021) (52919952610).jpg",
+      "author": "Charles from Port Chester, New York",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fiat_500_1.0_6V_Mild-Hybrid_(2021)_(52919952610).jpg"
+    }
+  ],
+  "citroen-c3": [
+    {
+      "file": "/vehicles/citroen-c3/1.jpg",
+      "title": "File:2024 Citroen e-C3.jpg",
+      "author": "Calreyn88",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Citroen_e-C3.jpg"
+    },
+    {
+      "file": "/vehicles/citroen-c3/2.jpg",
+      "title": "File:Citroën C3 Aircross (2024) Auto Zuerich 2024 DSC 6648.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_C3_Aircross_(2024)_Auto_Zuerich_2024_DSC_6648.jpg"
+    },
+    {
+      "file": "/vehicles/citroen-c3/3.jpg",
+      "title": "File:Citroën C3 Aircross (2024) Auto Zuerich 2024 DSC 6646.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_C3_Aircross_(2024)_Auto_Zuerich_2024_DSC_6646.jpg"
+    }
+  ],
+  "peugeot-208": [
+    {
+      "file": "/vehicles/peugeot-208/1.jpg",
+      "title": "File:Peugeot 208 B & 308 C - 03.jpg",
+      "author": "A.BourgeoisP",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Peugeot_208_B_%26_308_C_-_03.jpg"
+    },
+    {
+      "file": "/vehicles/peugeot-208/2.jpg",
+      "title": "File:Peugeot 208 PureTech 100 Allure (II, Facelift) – h 04092025.jpg",
+      "author": "© M 93",
+      "license": "CC BY-SA 3.0 de",
+      "source": "https://commons.wikimedia.org/wiki/File:Peugeot_208_PureTech_100_Allure_(II,_Facelift)_%E2%80%93_h_04092025.jpg"
+    },
+    {
+      "file": "/vehicles/peugeot-208/3.jpg",
+      "title": "File:Peugeot 208 PureTech 100 Allure (II, Facelift) – f 04092025.jpg",
+      "author": "© M 93",
+      "license": "CC BY-SA 3.0 de",
+      "source": "https://commons.wikimedia.org/wiki/File:Peugeot_208_PureTech_100_Allure_(II,_Facelift)_%E2%80%93_f_04092025.jpg"
+    }
+  ],
+  "renault-clio-v": [
+    {
+      "file": "/vehicles/renault-clio-v/1.jpg",
+      "title": "File:Renault Clio V (2023) Esprit Alpine Automesse Ludwigsburg 2023 1X7A0088.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Renault_Clio_V_(2023)_Esprit_Alpine_Automesse_Ludwigsburg_2023_1X7A0088.jpg"
+    },
+    {
+      "file": "/vehicles/renault-clio-v/2.jpg",
+      "title": "File:Talloires-Montmin - 74290 - 2022.08.23 - Renault Clio V © Anthony Levrot.jpg",
+      "author": "Anthony Levrot",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Talloires-Montmin_-_74290_-_2022.08.23_-_Renault_Clio_V_%C2%A9_Anthony_Levrot.jpg"
+    },
+    {
+      "file": "/vehicles/renault-clio-v/3.jpg",
+      "title": "File:Renault Clio V 1X7A1980.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Renault_Clio_V_1X7A1980.jpg"
+    }
+  ],
+  "dacia-sandero": [
+    {
+      "file": "/vehicles/dacia-sandero/1.jpg",
+      "title": "File:2023 Dacia Sandero Stepway III 1X7A6194.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Dacia_Sandero_Stepway_III_1X7A6194.jpg"
+    },
+    {
+      "file": "/vehicles/dacia-sandero/2.jpg",
+      "title": "File:2024 Dacia Sandero III GIMS 2024 1X7A2249.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Dacia_Sandero_III_GIMS_2024_1X7A2249.jpg"
+    },
+    {
+      "file": "/vehicles/dacia-sandero/3.jpg",
+      "title": "File:2023 Dacia Sandero Stepway III 1X7A6195.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Dacia_Sandero_Stepway_III_1X7A6195.jpg"
+    }
+  ],
+  "volkswagen-golf-8": [
+    {
+      "file": "/vehicles/volkswagen-golf-8/1.jpg",
+      "title": "File:Volkswagen Golf VIII Variant 1X7A0357.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_Variant_1X7A0357.jpg"
+    },
+    {
+      "file": "/vehicles/volkswagen-golf-8/2.jpg",
+      "title": "File:Volkswagen Golf VIII R 333 Limited Edition IMG 9486.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_R_333_Limited_Edition_IMG_9486.jpg"
+    },
+    {
+      "file": "/vehicles/volkswagen-golf-8/3.jpg",
+      "title": "File:Volkswagen Golf VIII Facelift IMG 9457.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_Facelift_IMG_9457.jpg"
+    }
+  ],
+  "peugeot-308": [
+    {
+      "file": "/vehicles/peugeot-308/1.jpg",
+      "title": "File:2021 - Peugeot 308 III (C) - 02.jpg",
+      "author": "A.BourgeoisP",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2021_-_Peugeot_308_III_(C)_-_02.jpg"
+    },
+    {
+      "file": "/vehicles/peugeot-308/2.jpg",
+      "title": "File:2021 - Peugeot 308 III (C) - 03.jpg",
+      "author": "A.BourgeoisP",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2021_-_Peugeot_308_III_(C)_-_03.jpg"
+    },
+    {
+      "file": "/vehicles/peugeot-308/3.jpg",
+      "title": "File:2021 - Peugeot 308 III (C) - 06.jpg",
+      "author": "A.BourgeoisP",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2021_-_Peugeot_308_III_(C)_-_06.jpg"
+    }
+  ],
+  "renault-megane": [
+    {
+      "file": "/vehicles/renault-megane/1.jpg",
+      "title": "File:Overview of Renault Mégane IV RS at Bartoškova street in Nusle, Prague.jpg",
+      "author": "Jiří Sedláček",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Overview_of_Renault_M%C3%A9gane_IV_RS_at_Barto%C5%A1kova_street_in_Nusle,_Prague.jpg"
+    },
+    {
+      "file": "/vehicles/renault-megane/2.jpg",
+      "title": "File:Renault Megane IV Sedan 1X7A0225.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Renault_Megane_IV_Sedan_1X7A0225.jpg"
+    },
+    {
+      "file": "/vehicles/renault-megane/3.jpg",
+      "title": "File:Renault Megane IV Sedan 1X7A5849.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Renault_Megane_IV_Sedan_1X7A5849.jpg"
+    }
+  ],
+  "toyota-corolla": [],
+  "peugeot-3008": [
+    {
+      "file": "/vehicles/peugeot-3008/1.jpg",
+      "title": "File:Peugeot e-3008 Auto Zuerich 2023 1X7A1030.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Peugeot_e-3008_Auto_Zuerich_2023_1X7A1030.jpg"
+    },
+    {
+      "file": "/vehicles/peugeot-3008/2.jpg",
+      "title": "File:Peugeot 3008 Hybrid 136 e-DSC6 Allure (III) – h 09022025.jpg",
+      "author": "© M 93",
+      "license": "CC BY-SA 3.0 de",
+      "source": "https://commons.wikimedia.org/wiki/File:Peugeot_3008_Hybrid_136_e-DSC6_Allure_(III)_%E2%80%93_h_09022025.jpg"
+    },
+    {
+      "file": "/vehicles/peugeot-3008/3.jpg",
+      "title": "File:Peugeot 3008 C IMG 9387.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Peugeot_3008_C_IMG_9387.jpg"
+    }
+  ],
+  "renault-captur": [
+    {
+      "file": "/vehicles/renault-captur/1.jpg",
+      "title": "File:Renault Captur II TCe 140 GPF (2021) (52874928573).jpg",
+      "author": "Charles from Port Chester, New York",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Renault_Captur_II_TCe_140_GPF_(2021)_(52874928573).jpg"
+    },
+    {
+      "file": "/vehicles/renault-captur/2.jpg",
+      "title": "File:2024 Renault Captur II Automesse Ludwigsburg 2024 IMG 1713.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Renault_Captur_II_Automesse_Ludwigsburg_2024_IMG_1713.jpg"
+    },
+    {
+      "file": "/vehicles/renault-captur/3.jpg",
+      "title": "File:2024 Renault Captur II Automesse Ludwigsburg 2024 IMG 1710.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Renault_Captur_II_Automesse_Ludwigsburg_2024_IMG_1710.jpg"
+    }
+  ],
+  "toyota-rav4": [],
+  "volkswagen-tiguan": [
+    {
+      "file": "/vehicles/volkswagen-tiguan/1.jpg",
+      "title": "File:Volkswagen Tiguan II Facelift Rückansicht, FV-520, Finanzpolizei Österreich, Leoben, 2025.jpg",
+      "author": "Aciarium",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Tiguan_II_Facelift_R%C3%BCckansicht,_FV-520,_Finanzpolizei_%C3%96sterreich,_Leoben,_2025.jpg"
+    },
+    {
+      "file": "/vehicles/volkswagen-tiguan/2.jpg",
+      "title": "File:Volkswagen Tiguan II Facelift Frontansicht, FV-520, Finanzpolizei Österreich, Leoben, 2025.jpg",
+      "author": "Aciarium",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Tiguan_II_Facelift_Frontansicht,_FV-520,_Finanzpolizei_%C3%96sterreich,_Leoben,_2025.jpg"
+    },
+    {
+      "file": "/vehicles/volkswagen-tiguan/3.jpg",
+      "title": "File:VOLKSWAGEN TIGUAN L TIGUAN ALLSPACE (33).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_TIGUAN_L_TIGUAN_ALLSPACE_(33).jpg"
+    }
+  ],
+  "land-rover-range-rover-evoque": [
+    {
+      "file": "/vehicles/land-rover-range-rover-evoque/1.jpg",
+      "title": "File:LAND ROVER RANGE ROVER EVOQUE (L538) China (2).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:LAND_ROVER_RANGE_ROVER_EVOQUE_(L538)_China_(2).jpg"
+    },
+    {
+      "file": "/vehicles/land-rover-range-rover-evoque/2.jpg",
+      "title": "File:LAND ROVER RANGE ROVER EVOQUE LWB (L551) China (2).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:LAND_ROVER_RANGE_ROVER_EVOQUE_LWB_(L551)_China_(2).jpg"
+    },
+    {
+      "file": "/vehicles/land-rover-range-rover-evoque/3.jpg",
+      "title": "File:LAND ROVER RANGE ROVER EVOQUE (L538) China (1).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:LAND_ROVER_RANGE_ROVER_EVOQUE_(L538)_China_(1).jpg"
+    }
+  ],
+  "audi-q5": [
+    {
+      "file": "/vehicles/audi-q5/1.jpg",
+      "title": "File:2017 Audi Q5 (FY) side (silver) 1.jpg",
+      "author": "Steinfeld-feld",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2017_Audi_Q5_(FY)_side_(silver)_1.jpg"
+    },
+    {
+      "file": "/vehicles/audi-q5/2.jpg",
+      "title": "File:2017 Audi Q5 (FY) rear (silver) 1.jpg",
+      "author": "Steinfeld-feld",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2017_Audi_Q5_(FY)_rear_(silver)_1.jpg"
+    },
+    {
+      "file": "/vehicles/audi-q5/3.jpg",
+      "title": "File:Audi Q5 FY Facelift IMG 4139.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_FY_Facelift_IMG_4139.jpg"
+    }
+  ],
+  "bmw-x3": [
+    {
+      "file": "/vehicles/bmw-x3/1.jpg",
+      "title": "File:BMW X3 (G01) China (11).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:BMW_X3_(G01)_China_(11).jpg"
+    },
+    {
+      "file": "/vehicles/bmw-x3/2.jpg",
+      "title": "File:BMW X3 (G01) China (3).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:BMW_X3_(G01)_China_(3).jpg"
+    },
+    {
+      "file": "/vehicles/bmw-x3/3.jpg",
+      "title": "File:BMW X3 (G01) China (12).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:BMW_X3_(G01)_China_(12).jpg"
+    }
+  ],
+  "mercedes-benz-classe-e": [
+    {
+      "file": "/vehicles/mercedes-benz-classe-e/1.jpg",
+      "title": "File:MERCEDES-BENZ E CLASS LWB (W214) China (9).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_E_CLASS_LWB_(W214)_China_(9).jpg"
+    },
+    {
+      "file": "/vehicles/mercedes-benz-classe-e/2.jpg",
+      "title": "File:MERCEDES-BENZ E CLASS LWB (W214) China (8).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_E_CLASS_LWB_(W214)_China_(8).jpg"
+    },
+    {
+      "file": "/vehicles/mercedes-benz-classe-e/3.jpg",
+      "title": "File:MERCEDES-BENZ E CLASS LWB (W214) China (4).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_E_CLASS_LWB_(W214)_China_(4).jpg"
+    }
+  ],
+  "bmw-serie-5": [
+    {
+      "file": "/vehicles/bmw-serie-5/1.jpg",
+      "title": "File:BMW 5 SERIES LWB SEDAN (G60) China (13).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:BMW_5_SERIES_LWB_SEDAN_(G60)_China_(13).jpg"
+    },
+    {
+      "file": "/vehicles/bmw-serie-5/2.jpg",
+      "title": "File:BMW 5 SERIES LWB SEDAN (G60) China (2).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:BMW_5_SERIES_LWB_SEDAN_(G60)_China_(2).jpg"
+    },
+    {
+      "file": "/vehicles/bmw-serie-5/3.jpg",
+      "title": "File:BMW 5 SERIES LWB SEDAN (G60) China (10).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:BMW_5_SERIES_LWB_SEDAN_(G60)_China_(10).jpg"
+    }
+  ],
+  "audi-a6": [
+    {
+      "file": "/vehicles/audi-a6/1.jpg",
+      "title": "File:AUDI A6 AVANT C8 China (8).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:AUDI_A6_AVANT_C8_China_(8).jpg"
+    },
+    {
+      "file": "/vehicles/audi-a6/2.jpg",
+      "title": "File:DSC06251 Audi A6, Bundespolizei Österreich, Rear Left, 2023-10.jpg",
+      "author": "Aciarium",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:DSC06251_Audi_A6,_Bundespolizei_%C3%96sterreich,_Rear_Left,_2023-10.jpg"
+    },
+    {
+      "file": "/vehicles/audi-a6/3.jpg",
+      "title": "File:AUDI A6 AVANT C8 China (9).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:AUDI_A6_AVANT_C8_China_(9).jpg"
+    }
+  ],
+  "mercedes-benz-classe-s": [
+    {
+      "file": "/vehicles/mercedes-benz-classe-s/1.jpg",
+      "title": "File:MERCEDES-BENZ S-CLASS (W223) China.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_S-CLASS_(W223)_China.jpg"
+    },
+    {
+      "file": "/vehicles/mercedes-benz-classe-s/2.jpg",
+      "title": "File:MERCEDES-BENZ S-CLASS (W223) China (38).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_S-CLASS_(W223)_China_(38).jpg"
+    },
+    {
+      "file": "/vehicles/mercedes-benz-classe-s/3.jpg",
+      "title": "File:MERCEDES-BENZ S-CLASS (W223) China (37).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_S-CLASS_(W223)_China_(37).jpg"
+    }
+  ],
+  "porsche-panamera": [
+    {
+      "file": "/vehicles/porsche-panamera/1.jpg",
+      "title": "File:PORSCHE PANAMERA SECOND GENEGRATION China (1).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:PORSCHE_PANAMERA_SECOND_GENEGRATION_China_(1).jpg"
+    },
+    {
+      "file": "/vehicles/porsche-panamera/2.jpg",
+      "title": "File:PORSCHE PANAMERA SECOND GENEGRATION China (22).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:PORSCHE_PANAMERA_SECOND_GENEGRATION_China_(22).jpg"
+    },
+    {
+      "file": "/vehicles/porsche-panamera/3.jpg",
+      "title": "File:PORSCHE PANAMERA SECOND GENEGRATION China (30).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:PORSCHE_PANAMERA_SECOND_GENEGRATION_China_(30).jpg"
+    }
+  ],
+  "porsche-911-carrera": [
+    {
+      "file": "/vehicles/porsche-911-carrera/1.jpg",
+      "title": "File:2022 Porsche 911 992 Carrera GTS.jpg",
+      "author": "Calreyn88",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2022_Porsche_911_992_Carrera_GTS.jpg"
+    },
+    {
+      "file": "/vehicles/porsche-911-carrera/2.jpg",
+      "title": "File:PORSCHE 911 (992) China (5).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:PORSCHE_911_(992)_China_(5).jpg"
+    },
+    {
+      "file": "/vehicles/porsche-911-carrera/3.jpg",
+      "title": "File:PORSCHE 911 (992) China (2).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:PORSCHE_911_(992)_China_(2).jpg"
+    }
+  ],
+  "alpine-a110": [
+    {
+      "file": "/vehicles/alpine-a110/1.jpg",
+      "title": "File:Alpine A110 1600 S.jpg",
+      "author": "Calreyn88",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alpine_A110_1600_S.jpg"
+    },
+    {
+      "file": "/vehicles/alpine-a110/2.jpg",
+      "title": "File:Alpine A110 Premiere Edition.jpg",
+      "author": "Rolf Kranz",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alpine_A110_Premiere_Edition.jpg"
+    },
+    {
+      "file": "/vehicles/alpine-a110/3.jpg",
+      "title": "File:Alpine A110 R Ultime.jpg",
+      "author": "Rolf Kranz",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alpine_A110_R_Ultime.jpg"
+    }
+  ],
+  "bmw-m4": [
+    {
+      "file": "/vehicles/bmw-m4/1.jpg",
+      "title": "File:BMW M4 (G82) in Adelaide, Australia.jpg",
+      "author": "Pangalau",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:BMW_M4_(G82)_in_Adelaide,_Australia.jpg"
+    },
+    {
+      "file": "/vehicles/bmw-m4/2.jpg",
+      "title": "File:BMW M4 COMPETITION (G82) China (7).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:BMW_M4_COMPETITION_(G82)_China_(7).jpg"
+    },
+    {
+      "file": "/vehicles/bmw-m4/3.jpg",
+      "title": "File:BMW M4 COMPETITION (G82) China (8).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:BMW_M4_COMPETITION_(G82)_China_(8).jpg"
+    }
+  ],
+  "mercedes-benz-amg-gt": [
+    {
+      "file": "/vehicles/mercedes-benz-amg-gt/1.jpg",
+      "title": "File:Mercedes-AMG GT 63 S E Performance IAA 2021 1X7A0201.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT_63_S_E_Performance_IAA_2021_1X7A0201.jpg"
+    },
+    {
+      "file": "/vehicles/mercedes-benz-amg-gt/2.jpg",
+      "title": "File:Mercedes AMG GT 63 Photo 2020 Free image (49646987063).jpg",
+      "author": "Autobilder  Gratis",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mercedes_AMG_GT_63_Photo_2020_Free_image_(49646987063).jpg"
+    },
+    {
+      "file": "/vehicles/mercedes-benz-amg-gt/3.jpg",
+      "title": "File:Mercedes-AMG GT 63 S E Performance IMG 0296.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT_63_S_E_Performance_IMG_0296.jpg"
+    }
+  ],
+  "audi-r8": [
+    {
+      "file": "/vehicles/audi-r8/1.jpg",
+      "title": "File:Audi R8 V10 Plus 5.2 FSI (Typ 4S, 2021) (52566757548).jpg",
+      "author": "Charles from Port Chester, New York",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_V10_Plus_5.2_FSI_(Typ_4S,_2021)_(52566757548).jpg"
+    },
+    {
+      "file": "/vehicles/audi-r8/2.jpg",
+      "title": "File:Audi R8 V10 Plus 5.2 FSI (Typ 4S, 2020) (52566233006).jpg",
+      "author": "Charles from Port Chester, New York",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_V10_Plus_5.2_FSI_(Typ_4S,_2020)_(52566233006).jpg"
+    },
+    {
+      "file": "/vehicles/audi-r8/3.jpg",
+      "title": "File:Audi R8 V10 Plus 5.2 FSI (Typ 4S, 2022) (52566506749).jpg",
+      "author": "Charles from Port Chester, New York",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Audi_R8_V10_Plus_5.2_FSI_(Typ_4S,_2022)_(52566506749).jpg"
+    }
+  ],
+  "tesla-model-3": [
+    {
+      "file": "/vehicles/tesla-model-3/1.jpg",
+      "title": "File:Tesla Model 3 Highland Performance White + Black.jpg",
+      "author": "Ethan Llamas",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_Highland_Performance_White_%2B_Black.jpg"
+    },
+    {
+      "file": "/vehicles/tesla-model-3/2.jpg",
+      "title": "File:Tesla Model 3 'Highland' (2024).jpg",
+      "author": "Mliu92",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_%27Highland%27_(2024).jpg"
+    },
+    {
+      "file": "/vehicles/tesla-model-3/3.jpg",
+      "title": "File:Tesla Model 3 'Highland' (2024) 2.jpg",
+      "author": "Mliu92",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_%27Highland%27_(2024)_2.jpg"
+    }
+  ],
+  "tesla-model-y": [
+    {
+      "file": "/vehicles/tesla-model-y/1.jpg",
+      "title": "File:Tesla Model Y 2025 at Santana Row dllu 02.jpg",
+      "author": "Dllu",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_2025_at_Santana_Row_dllu_02.jpg"
+    },
+    {
+      "file": "/vehicles/tesla-model-y/2.jpg",
+      "title": "File:Tesla Model Y 2025 at Santana Row dllu 01.jpg",
+      "author": "Dllu",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_2025_at_Santana_Row_dllu_01.jpg"
+    },
+    {
+      "file": "/vehicles/tesla-model-y/3.jpg",
+      "title": "File:Tesla Model Y Standard front view dllu.jpg",
+      "author": "Dllu",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_Standard_front_view_dllu.jpg"
+    }
+  ],
+  "renault-5-e-tech": [
+    {
+      "file": "/vehicles/renault-5-e-tech/1.jpg",
+      "title": "File:Renault 5 E-Tech GIMS 2024 1X7A2230 (Cleared).jpg",
+      "author": "Alexander-93",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_GIMS_2024_1X7A2230_(Cleared).jpg"
+    },
+    {
+      "file": "/vehicles/renault-5-e-tech/2.jpg",
+      "title": "File:Renault 5 E-Tech GIMS 2024 1X7A2333.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_GIMS_2024_1X7A2333.jpg"
+    },
+    {
+      "file": "/vehicles/renault-5-e-tech/3.jpg",
+      "title": "File:Renault 5 E-Tech Electric DSC 2697.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_Electric_DSC_2697.jpg"
+    }
+  ],
+  "peugeot-e-208": [],
+  "volkswagen-id-3": [
+    {
+      "file": "/vehicles/volkswagen-id-3/1.jpg",
+      "title": "File:VOLKSWAGEN ID.3 CHINA VERSION INTERIOIR.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_ID.3_CHINA_VERSION_INTERIOIR.jpg"
+    },
+    {
+      "file": "/vehicles/volkswagen-id-3/2.jpg",
+      "title": "File:VOLKSWAGEN ID.3 China (2).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_ID.3_China_(2).jpg"
+    },
+    {
+      "file": "/vehicles/volkswagen-id-3/3.jpg",
+      "title": "File:VOLKSWAGEN ID.3 China (17).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_ID.3_China_(17).jpg"
+    }
+  ],
+  "porsche-taycan": [
+    {
+      "file": "/vehicles/porsche-taycan/1.jpg",
+      "title": "File:PORSCHE TAYCAN China (3).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:PORSCHE_TAYCAN_China_(3).jpg"
+    },
+    {
+      "file": "/vehicles/porsche-taycan/2.jpg",
+      "title": "File:PORSCHE TAYCAN China.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:PORSCHE_TAYCAN_China.jpg"
+    },
+    {
+      "file": "/vehicles/porsche-taycan/3.jpg",
+      "title": "File:Porsche Taycan GTS (Safety Car) at the 2025 Adelaide Grand Final Parade - 08.jpg",
+      "author": "Yu Chu Chin",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Porsche_Taycan_GTS_(Safety_Car)_at_the_2025_Adelaide_Grand_Final_Parade_-_08.jpg"
+    }
+  ],
+  "renault-espace": [
+    {
+      "file": "/vehicles/renault-espace/1.jpg",
+      "title": "File:2025 Renault Espace VI 02.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2025_Renault_Espace_VI_02.jpg"
+    },
+    {
+      "file": "/vehicles/renault-espace/2.jpg",
+      "title": "File:Renault Espace VI IAA 2023 1X7A0630.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Renault_Espace_VI_IAA_2023_1X7A0630.jpg"
+    },
+    {
+      "file": "/vehicles/renault-espace/3.jpg",
+      "title": "File:2025 Renault Espace VI 01.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2025_Renault_Espace_VI_01.jpg"
+    }
+  ],
+  "volkswagen-multivan": [
+    {
+      "file": "/vehicles/volkswagen-multivan/1.jpg",
+      "title": "File:Volkswagen T7 Multivan 2.0 TSI (2024) (54534165301).jpg",
+      "author": "Charles from Port Chester, New York",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_T7_Multivan_2.0_TSI_(2024)_(54534165301).jpg"
+    },
+    {
+      "file": "/vehicles/volkswagen-multivan/2.jpg",
+      "title": "File:Volkswagen T7 Multivan 2.0 TDI (2022) (52925900439).jpg",
+      "author": "Charles from Port Chester, New York",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_T7_Multivan_2.0_TDI_(2022)_(52925900439).jpg"
+    },
+    {
+      "file": "/vehicles/volkswagen-multivan/3.jpg",
+      "title": "File:VW Multivan eHybrid, IAA 2021, Munich (IAA10413).jpg",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:VW_Multivan_eHybrid,_IAA_2021,_Munich_(IAA10413).jpg"
+    }
+  ],
+  "peugeot-5008": [
+    {
+      "file": "/vehicles/peugeot-5008/1.jpg",
+      "title": "File:Peugeot 5008 C Leonberg 2024 IMG 1097.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Peugeot_5008_C_Leonberg_2024_IMG_1097.jpg"
+    },
+    {
+      "file": "/vehicles/peugeot-5008/2.jpg",
+      "title": "File:Peugeot 5008 C Leonberg 2024 IMG 1094.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Peugeot_5008_C_Leonberg_2024_IMG_1094.jpg"
+    },
+    {
+      "file": "/vehicles/peugeot-5008/3.jpg",
+      "title": "File:Peugeot 5008 C Automesse Ludwigsburg 2024 IMG 1460.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Peugeot_5008_C_Automesse_Ludwigsburg_2024_IMG_1460.jpg"
+    }
+  ],
+  "dacia-jogger": [
+    {
+      "file": "/vehicles/dacia-jogger/1.jpg",
+      "title": "File:Dacia Jogger 1X7A0348.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dacia_Jogger_1X7A0348.jpg"
+    },
+    {
+      "file": "/vehicles/dacia-jogger/2.jpg",
+      "title": "File:Dacia Jogger IAA 2021 1X7A0145.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dacia_Jogger_IAA_2021_1X7A0145.jpg"
+    },
+    {
+      "file": "/vehicles/dacia-jogger/3.jpg",
+      "title": "File:Dacia Jogger IAA 2021 1X7A0140.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dacia_Jogger_IAA_2021_1X7A0140.jpg"
+    }
+  ],
+  "mercedes-benz-classe-v": [
+    {
+      "file": "/vehicles/mercedes-benz-classe-v/1.jpg",
+      "title": "File:MERCEDES BENZ V-CLASS (W447) China.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MERCEDES_BENZ_V-CLASS_(W447)_China.jpg"
+    },
+    {
+      "file": "/vehicles/mercedes-benz-classe-v/2.jpg",
+      "title": "File:MERCEDES BENZ V-CLASS (W447) China (16).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MERCEDES_BENZ_V-CLASS_(W447)_China_(16).jpg"
+    },
+    {
+      "file": "/vehicles/mercedes-benz-classe-v/3.jpg",
+      "title": "File:MERCEDES BENZ V-CLASS (W447) China (9).jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MERCEDES_BENZ_V-CLASS_(W447)_China_(9).jpg"
+    }
+  ]
+}
