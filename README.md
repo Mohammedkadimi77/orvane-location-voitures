@@ -117,10 +117,9 @@ La performance mobile (CPU ralenti ×4) **n'atteint pas 90** : le temps de bloca
 ## Déploiement (Vercel + Neon)
 
 1. **Base** — sur [neon.tech](https://neon.tech), créer un projet. Noter deux URL : la *pooled* (hôte en `-pooler`) pour le site, et la *directe* pour les commandes ci-dessous.
-2. **Remplir la base depuis votre PC** (PowerShell, URL directe ; le seed efface la base, d'où `SEED_CONFIRM`) :
+2. **Remplir la base depuis votre PC** (les migrations, elles, sont appliquées automatiquement à chaque déploiement Vercel par le script `vercel-build`) (PowerShell, URL directe ; le seed efface la base, d'où `SEED_CONFIRM`) :
    ```powershell
    $env:DATABASE_URL = "postgresql://…url-directe-neon…"
-   npm run db:migrate
    $env:SEED_CONFIRM = "oui"; $env:SEED_ADMIN_PASSWORD = "un-mot-de-passe-fort"; $env:SEED_CUSTOMER_PASSWORD = "un-autre-mot-de-passe"
    npm run db:seed
    ```
