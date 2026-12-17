@@ -48,7 +48,11 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ r
         <ButtonLink href={`/compte/reservations/${r.reference}`} variant="outline" size="lg">Gérer ma réservation</ButtonLink>
         <ButtonLink href="/vehicules" variant="ghost" size="lg">Continuer à explorer</ButtonLink>
       </div>
-      <p className="mx-auto mt-8 flex max-w-xl items-start justify-center gap-2 text-center text-sm text-ink-500"><Mail className="mt-0.5 size-4 shrink-0" />Un e-mail de confirmation a été envoyé à {r.driverEmail}. En développement local, il est consultable sur <Link href="/dev/emails" className="font-semibold text-bronze-700 underline">/dev/emails</Link>.</p>
+      <p className="mx-auto mt-8 flex max-w-xl items-start justify-center gap-2 text-center text-sm text-ink-500"><Mail className="mt-0.5 size-4 shrink-0" />{process.env.RESEND_API_KEY
+        ? <>Un e-mail de confirmation a été envoyé à {r.driverEmail}.</>
+        : process.env.NODE_ENV !== 'production'
+          ? <>Un e-mail de confirmation a été envoyé à {r.driverEmail}. En développement local, il est consultable sur <Link href="/dev/emails" className="font-semibold text-bronze-700 underline">/dev/emails</Link>.</>
+          : <>Retrouvez à tout moment votre réservation et sa facture dans votre espace client.</>}</p>
     </div>
   );
 }
