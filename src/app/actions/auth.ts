@@ -61,7 +61,8 @@ export async function forgotPasswordAction(_: ActionState, form: FormData): Prom
     if (user && user.isActive) {
       const token = randomBytes(32).toString('hex');
       await db.passwordResetToken.create({ data: { userId: user.id, tokenHash: sha256(token), expiresAt: new Date(Date.now() + 3_600_000) } });
-      await sendResetMail(user.email, user.firstName, token);
+      // Un échec d'envoi est journalisé mais ne change pas la réponse (sinon il révélerait que le compte existe).
+      await sendResetMail(user.email, user.firstName, token).catch((e) => console.error('reset mail', e));
     }
     // Réponse identique, que le compte existe ou non (anti-énumération).
     return ok('Si un compte correspond à cette adresse, un e-mail de réinitialisation vient d’être envoyé.');

@@ -13,5 +13,5 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
     { name: 'mobile', use: { ...devices['Pixel 7'] }, testMatch: /responsive\.spec\.ts/ },
   ],
-  webServer: { command: 'npm run dev', url: 'http://localhost:3000', reuseExistingServer: true, timeout: 180_000 },
+  webServer: { command: 'npm run dev', env: { MAIL_OUTBOX: 'true' }, url: 'http://localhost:3000', reuseExistingServer: true, timeout: 180_000 },
 });

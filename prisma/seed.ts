@@ -7,10 +7,29 @@ import { computeQuote, rentalDays } from '../src/lib/pricing';
 
 const db = new PrismaClient();
 
+/** Mots de passe de démo, remplaçables par variables d'environnement (indispensable pour une base en ligne). */
+function seedPassword(name: string, fallback: string) {
+  const v = process.env[name];
+  if (v === undefined || v === '') return { value: fallback, custom: false };
+  if (v.length < 10) throw new Error(`${name} doit contenir au moins 10 caractères.`);
+  return { value: v, custom: true };
+}
+const adminPw = seedPassword('SEED_ADMIN_PASSWORD', 'Admin#Orvane2026');
+const customerPw = seedPassword('SEED_CUSTOMER_PASSWORD', 'Client#Orvane2026');
+
 export const DEMO_ACCOUNTS = {
-  admin: { email: 'admin@orvane.fr', password: 'Admin#Orvane2026' },
-  customer: { email: 'camille.dupont@example.com', password: 'Client#Orvane2026' },
+  admin: { email: 'admin@orvane.fr', password: adminPw.value },
+  customer: { email: 'camille.dupont@example.com', password: customerPw.value },
 };
+
+/** Le seed efface toute la base : refus sur une base distante sans confirmation explicite. */
+function assertSafeTarget() {
+  const url = process.env.DATABASE_URL ?? '';
+  const local = /@(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(url);
+  if (!local && process.env.SEED_CONFIRM !== 'oui') {
+    throw new Error('Base distante détectée : le seed EFFACE toutes les données. Relancez avec SEED_CONFIRM=oui pour confirmer.');
+  }
+}
 
 // PRNG déterministe pour un jeu de données reproductible
 function mulberry32(seed: number) {
@@ -104,6 +123,7 @@ function descriptionFor(v: FleetEntry) {
 }
 
 async function main() {
+  assertSafeTarget();
   console.log('Réinitialisation des données…');
   await db.$executeRawUnsafe(
     'TRUNCATE "ReservationExtra","Payment","Invoice","InvoiceCounter","Reservation","Review","Favorite","MaintenanceRecord","VehicleImage","Vehicle","VehicleBrand","VehicleCategory","Location","Insurance","Extra","Promotion","Testimonial","ContactMessage","NewsletterSubscriber","PasswordResetToken","User" RESTART IDENTITY CASCADE',
@@ -136,7 +156,7 @@ async function main() {
   const admin = await db.user.create({ data: { email: DEMO_ACCOUNTS.admin.email, passwordHash: hash(DEMO_ACCOUNTS.admin.password), firstName: 'Adèle', lastName: 'Marchand', role: 'ADMIN', phone: '+33 1 84 60 12 00' } });
   const camille = await db.user.create({ data: { email: DEMO_ACCOUNTS.customer.email, passwordHash: hash(DEMO_ACCOUNTS.customer.password), firstName: 'Camille', lastName: 'Dupont', phone: '+33 6 12 34 56 78', birthDate: new Date('1989-04-12'), licenseNumber: '890412345678' } });
   const customers = [camille];
-  const pw = hash('Client#Orvane2026');
+  const pw = hash(customerPw.value);
   for (let i = 0; i < 24; i++) {
     const fn = FIRST_NAMES[i % FIRST_NAMES.length];
     const ln = LAST_NAMES[(i * 7 + 3) % LAST_NAMES.length];
@@ -306,8 +326,8 @@ async function main() {
   const totals = await Promise.all([db.vehicle.count(), db.reservation.count(), db.user.count()]);
   const withPhotos = vehicles.filter((v) => (picks[v.slug] ?? []).length > 0).length;
   console.log(`Seed terminé : ${totals[0]} véhicules (${withPhotos} avec photos), ${totals[1]} réservations, ${totals[2]} utilisateurs.`);
-  console.log(`Admin : ${DEMO_ACCOUNTS.admin.email} / ${DEMO_ACCOUNTS.admin.password}`);
-  console.log(`Client : ${DEMO_ACCOUNTS.customer.email} / ${DEMO_ACCOUNTS.customer.password}`);
+  console.log(`Admin : ${DEMO_ACCOUNTS.admin.email} / ${adminPw.custom ? '(SEED_ADMIN_PASSWORD)' : adminPw.value}`);
+  console.log(`Client : ${DEMO_ACCOUNTS.customer.email} / ${customerPw.custom ? '(SEED_CUSTOMER_PASSWORD)' : customerPw.value}`);
   void admin;
 }
 

@@ -95,7 +95,7 @@ Les photos (34 véhicules sur 37) proviennent de **Wikimedia Commons** sous lice
 npm run typecheck   # TypeScript
 npm run lint        # ESLint (0 problème)
 npm test            # Vitest : 27 tests (prix, promos, remboursements, fuseau, Luhn, passerelle, open-redirect, + test d'intégration BDD de la contrainte anti-chevauchement en parallèle)
-npm run test:e2e    # Playwright : 43 tests (démarre `npm run dev` si aucun serveur ne tourne)
+npm run test:e2e    # Playwright : 43 tests (démarre `npm run dev` si aucun serveur ne tourne ; sur un build de prod, lancer le serveur avec MAIL_OUTBOX=true)
 ```
 
 Les tests E2E couvrent : chargement sans erreur console ni image cassée des pages publiques, 404, filtres du catalogue, protection des espaces privés et des exports, sitemap/robots, inscription → mot de passe oublié → réinitialisation → connexion, mauvais mot de passe, parcours de réservation complet avec code promo et facture PDF, conflit de dates, paiement refusé sans réservation fantôme, annulation avec remboursement, refus d'accès admin à un client, toutes les pages admin, export CSV, CRUD véhicule avec téléversement de photo, absence de débordement horizontal à 375/390/768/1024/1440/1920 px (+ un projet mobile Pixel 7). La base de démo doit être lancée et seedée. Ils créent des données (réservations en 2028, comptes `e2e.*@example.com`) : relancer `npm run db:seed` pour revenir à l'état initial.
@@ -114,18 +114,42 @@ Les tests E2E couvrent : chargement sans erreur console ni image cassée des pag
 
 La performance mobile (CPU ralenti ×4) **n'atteint pas 90** : le temps de blocage vient du volume de la page d'accueil (rendu et mise en page) et de l'hydratation des animations. Le SEO à 92 sur la fiche véhicule vient du *streaming metadata* de Next 16 : la description est envoyée en différé aux navigateurs, et dans le `<head>` initial aux robots qui en ont besoin ; Lighthouse ne la voit donc pas.
 
-## Déploiement
+## Déploiement (Vercel + Neon)
 
-1. Une base PostgreSQL gérée (Neon, Supabase, RDS…) : `DATABASE_URL`, puis `npm run db:migrate` (et `db:seed` seulement pour une démo).
-2. Variables : `AUTH_SECRET` (aléatoire, ≥ 32 caractères), `APP_URL` (URL publique).
-3. `npm run build && npm start` sur un hôte Node (ou Vercel). **Les photos téléversées** sont écrites dans `storage/uploads/` : sur un hébergement sans disque persistant (serverless), remplacer par un stockage objet (S3, R2, Vercel Blob).
-4. Avant une mise en production réelle : brancher Stripe et un fournisseur d'e-mails, passer le limiteur de débit sur Redis, faire valider les textes légaux.
+1. **Base** — sur [neon.tech](https://neon.tech), créer un projet. Noter deux URL : la *pooled* (hôte en `-pooler`) pour le site, et la *directe* pour les commandes ci-dessous.
+2. **Remplir la base depuis votre PC** (PowerShell, URL directe ; le seed efface la base, d'où `SEED_CONFIRM`) :
+   ```powershell
+   $env:DATABASE_URL = "postgresql://…url-directe-neon…"
+   npm run db:migrate
+   $env:SEED_CONFIRM = "oui"; $env:SEED_ADMIN_PASSWORD = "un-mot-de-passe-fort"; $env:SEED_CUSTOMER_PASSWORD = "un-autre-mot-de-passe"
+   npm run db:seed
+   ```
+   Sans `SEED_ADMIN_PASSWORD`, les mots de passe de démo publics du README seraient actifs en ligne.
+3. **Site** — sur [vercel.com](https://vercel.com) : *Add New → Project*, importer le dépôt GitHub (framework détecté : Next.js).
+4. **Photos** — dans le projet Vercel : *Storage → Create → Blob*, le relier au projet (ajoute `BLOB_READ_WRITE_TOKEN`).
+5. **Variables d'environnement** (Settings → Environment Variables) :
+
+   | Variable | Valeur |
+   |---|---|
+   | `DATABASE_URL` | URL *pooled* Neon |
+   | `AUTH_SECRET` | nouvelle valeur aléatoire (≥ 32 caractères), différente de celle du `.env` local |
+   | `APP_URL` | `https://<votre-projet>.vercel.app` (ou votre domaine) |
+   | `BLOB_READ_WRITE_TOKEN` | ajouté à l'étape 4 |
+   | `RESEND_API_KEY`, `MAIL_FROM` | facultatif : envoi réel des e-mails ([resend.com](https://resend.com), domaine expéditeur vérifié requis) |
+   | `SHOW_DEMO_CREDENTIALS` | `true` seulement si vous gardez volontairement les mots de passe de démo |
+
+6. **Déployer** (ou *Redeploy* après avoir ajouté les variables). Chaque `git push` sur `main` redéploie ensuite automatiquement.
+
+Comportement en ligne : photos téléversées sur Vercel Blob ; e-mails envoyés via Resend si configuré, sinon simplement non envoyés (journalisés) ; `/dev/emails` désactivé ; identifiants de démo masqués sur la page de connexion.
+
+Avant une exploitation commerciale réelle : brancher Stripe, passer le limiteur de débit sur un stockage partagé (Redis/Upstash), faire valider les textes légaux.
 
 ## Limites connues
 
 - **Paiement** : passerelle de test uniquement ; Stripe n'est pas branché (aucune clé disponible).
-- **E-mails** : non envoyés, uniquement écrits localement (`/dev/emails`).
-- **Limitation de débit en mémoire** : réinitialisée au redémarrage, non partagée entre instances.
+- **E-mails** : envoi réel via Resend si `RESEND_API_KEY` est défini (non testé avec un vrai compte Resend) ; sinon écrits localement (`/dev/emails`) ou non envoyés en ligne.
+- **Limitation de débit en mémoire** : réinitialisée au redémarrage, non partagée entre instances (peu efficace sur Vercel).
+- **Vercel Blob** : branché mais non testé avec un vrai magasin Blob ; en local, les photos restent sur disque.
 - **PostgreSQL embarqué** : outil de développement ; utiliser un vrai serveur en production.
 - **Prisma 6** : `npm audit` signale 4 vulnérabilités « high » dans des dépendances de l'outil en ligne de commande Prisma (dev uniquement) ; la correction impose Prisma 7 (changements cassants), non appliquée.
 - **Turbopack (dev)** : une panique interne de Turbopack (bug de l'outil) est survenue une fois pendant une longue session `next dev` ; un redémarrage suffit. Le build de production n'est pas concerné.

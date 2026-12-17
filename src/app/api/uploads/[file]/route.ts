@@ -1,9 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
+import { UPLOAD_DIR as DIR } from '@/lib/storage';
 
 export const runtime = 'nodejs';
-const DIR = path.join(process.cwd(), 'storage', 'uploads');
 
 /** Sert les images téléversées par l'administration (hors du dossier public, nom strictement contrôlé). */
 export async function GET(_req: Request, ctx: { params: Promise<{ file: string }> }) {

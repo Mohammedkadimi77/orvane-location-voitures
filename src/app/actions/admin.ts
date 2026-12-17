@@ -1,6 +1,4 @@
 'use server';
-import fs from 'node:fs/promises';
-import path from 'node:path';
 import { randomBytes } from 'node:crypto';
 import sharp from 'sharp';
 import { revalidatePath } from 'next/cache';
@@ -13,8 +11,8 @@ import { maintenanceSchema, promotionSchema, vehicleAdminSchema } from '@/lib/va
 import { cancelReservation, modifyReservation } from '@/lib/booking/service';
 import { slugify } from '@/lib/utils';
 import { zonedToUtc } from '@/lib/dates';
+import { deleteUpload, isUpload, saveUpload } from '@/lib/storage';
 
-const UPLOAD_DIR = path.join(process.cwd(), 'storage', 'uploads');
 
 function revalidateFleet() {
   revalidatePath('/', 'layout');
@@ -78,7 +76,7 @@ export async function deleteVehicleAction(id: string): Promise<ActionState> {
     }
     const images = await db.vehicleImage.findMany({ where: { vehicleId: id } });
     await db.vehicle.delete({ where: { id } });
-    await Promise.all(images.filter((i) => i.url.startsWith('/api/uploads/')).map((i) => fs.rm(path.join(UPLOAD_DIR, path.basename(i.url)), { force: true })));
+    await Promise.all(images.filter((i) => isUpload(i.url)).map((i) => deleteUpload(i.url)));
     revalidateFleet();
   } catch (e) {
     return toActionError(e);
@@ -98,15 +96,14 @@ export async function uploadVehicleImageAction(vehicleId: string, _: ActionState
     // Ré-encodage systématique : neutralise tout contenu non image et normalise le format.
     const out = await sharp(input, { limitInputPixels: 40_000_000 }).rotate().resize(2000, 1250, { fit: 'cover', withoutEnlargement: true }).webp({ quality: 82 }).toBuffer()
       .catch(() => { throw new AppError('Fichier image illisible.'); });
-    await fs.mkdir(UPLOAD_DIR, { recursive: true });
     const name = `${vehicleId.toLowerCase()}-${randomBytes(6).toString('hex')}.webp`;
-    await fs.writeFile(path.join(UPLOAD_DIR, name), out);
+    const url = await saveUpload(name, out, 'image/webp');
     const v = await db.vehicle.findUniqueOrThrow({ where: { id: vehicleId }, include: { brand: true, images: true } });
     // Remplace l'illustration de repli dès qu'une vraie photo est ajoutée.
     const fallback = v.images.filter((i) => i.url.includes('/fallback/'));
     await db.$transaction([
       ...fallback.map((f) => db.vehicleImage.delete({ where: { id: f.id } })),
-      db.vehicleImage.create({ data: { vehicleId, url: `/api/uploads/${name}`, alt: alt || `${v.brand.name} ${v.model}`, position: v.images.length - fallback.length } }),
+      db.vehicleImage.create({ data: { vehicleId, url, alt: alt || `${v.brand.name} ${v.model}`, position: v.images.length - fallback.length } }),
     ]);
     revalidateFleet();
     return ok('Image ajoutée.');
@@ -119,7 +116,7 @@ export async function deleteVehicleImageAction(imageId: string): Promise<ActionS
   try {
     await assertAdmin();
     const img = await db.vehicleImage.delete({ where: { id: imageId } });
-    if (img.url.startsWith('/api/uploads/')) await fs.rm(path.join(UPLOAD_DIR, path.basename(img.url)), { force: true });
+    if (isUpload(img.url)) await deleteUpload(img.url);
     const rest = await db.vehicleImage.findMany({ where: { vehicleId: img.vehicleId }, orderBy: { position: 'asc' } });
     if (rest.length === 0) {
       const v = await db.vehicle.findUniqueOrThrow({ where: { id: img.vehicleId }, include: { category: true } });

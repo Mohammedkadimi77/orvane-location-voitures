@@ -7,11 +7,29 @@ export type Mail = { to: string; subject: string; html: string };
 const OUTBOX = path.join(process.cwd(), '.mail-outbox');
 
 /**
- * Envoi d'e-mail. Sans fournisseur configuré, le message est écrit dans `.mail-outbox`
- * et consultable en développement sur /dev/emails. Pour brancher un vrai fournisseur
- * (SMTP, Resend…), remplacer le corps de cette fonction : toute l'application passe par elle.
+ * Envoi d'e-mail — toute l'application passe par cette fonction.
+ * - RESEND_API_KEY + MAIL_FROM définis : envoi réel via l'API Resend.
+ * - Sinon, en local (ou MAIL_OUTBOX=true, utilisé par les tests E2E sur un build de prod) : écrit dans `.mail-outbox`.
+ * - Sinon, en ligne : rien n'est envoyé (avertissement dans les journaux).
  */
 export async function sendMail(mail: Mail) {
+  const key = process.env.RESEND_API_KEY;
+  if (key) {
+    const from = process.env.MAIL_FROM;
+    if (!from) throw new Error('MAIL_FROM est requis avec RESEND_API_KEY (ex. « ORVANE <reservations@votre-domaine.fr> »).');
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from, to: [mail.to], subject: mail.subject, html: mail.html }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) throw new Error(`Envoi d'e-mail refusé par Resend (${res.status}) : ${(await res.text()).slice(0, 300)}`);
+    return;
+  }
+  if (process.env.NODE_ENV === 'production' && process.env.MAIL_OUTBOX !== 'true') {
+    console.warn(`[mail] Aucun fournisseur configuré : e-mail « ${mail.subject} » non envoyé.`);
+    return;
+  }
   await fs.mkdir(OUTBOX, { recursive: true });
   const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
   await fs.writeFile(path.join(OUTBOX, `${id}.json`), JSON.stringify({ id, ...mail, sentAt: new Date().toISOString() }));

@@ -10,7 +10,12 @@ const securityHeaders = [
 
 const config: NextConfig = {
   poweredByHeader: false,
-  images: { formats: ['image/avif', 'image/webp'], deviceSizes: [375, 640, 828, 1080, 1440, 1920] },
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [375, 640, 828, 1080, 1440, 1920],
+    // Photos téléversées en production (Vercel Blob, magasin public uniquement).
+    remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com', pathname: '/vehicles/**' }],
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
